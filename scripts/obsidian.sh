@@ -30,11 +30,17 @@ else
     else
         echo ""
         echo -e "  ${YELLOW}Available branches:${NC}"
+        echo "    0) Skip Obsidian vault setup"
         for i in "${!branches[@]}"; do
             echo -e "    $((i + 1))) ${branches[$i]}"
         done
         echo ""
-        read -rp "  Select branch [1-${#branches[@]}]: " choice
+        read -rp "  Select branch or skip [0-${#branches[@]}]: " choice
+
+        if [[ "$choice" == 0 ]]; then
+            log "Obsidian vault setup skipped"
+            exit 0
+        fi
 
         if [[ "$choice" -ge 1 && "$choice" -le ${#branches[@]} ]] 2>/dev/null; then
             selected="${branches[$((choice - 1))]}"
