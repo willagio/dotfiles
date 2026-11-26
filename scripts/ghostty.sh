@@ -13,6 +13,16 @@ NC='\033[0m'
 log()  { echo -e "  ${GREEN}✓${NC} $1"; }
 warn() { echo -e "  ${YELLOW}!${NC} $1"; }
 
+if command -v infocmp &>/dev/null && command -v tic &>/dev/null; then
+    if ! infocmp xterm-ghostty &>/dev/null && infocmp ghostty &>/dev/null; then
+        if infocmp -x ghostty | sed 's/^ghostty|/xterm-ghostty|/' | tic -x -o "$HOME/.terminfo" -; then
+            log "xterm-ghostty terminfo installed"
+        else
+            warn "Failed to install xterm-ghostty terminfo"
+        fi
+    fi
+fi
+
 # Fonts referenced by ghostty config (macOS only — brew casks)
 if [[ "$(uname)" == "Darwin" ]] && command -v brew &>/dev/null; then
     FONTS=(font-jetbrains-mono-nerd-font font-d2coding)
