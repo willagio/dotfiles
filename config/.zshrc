@@ -34,6 +34,7 @@ fi
 if [[ -d "$HOME/.bun" ]]; then
     export BUN_INSTALL="$HOME/.bun"
     export PATH="$BUN_INSTALL/bin:$PATH"
+    [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 fi
 
 # ----- Secrets -----
@@ -49,7 +50,3 @@ alias update='bash ~/dotfiles/scripts/update.sh'
 # ----- Editor -----
 export EDITOR='nvim'
 export VISUAL='nvim'
-
-
-# bun completions
-[ -s "/Users/willkang/.bun/_bun" ] && source "/Users/willkang/.bun/_bun"

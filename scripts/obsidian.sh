@@ -16,6 +16,11 @@ OBSIDIAN_REPO="git@github.com:willysk73/obsidian-vault.git"
 if [[ -d "$OBSIDIAN_VAULT" ]]; then
     log "Obsidian vault already present"
 else
+    if ! read -rp "  Set up Obsidian vault? [y/N]: " setup || [[ "$setup" != [yY] && "$setup" != [yY][eE][sS] ]]; then
+        log "Obsidian vault setup skipped"
+        exit 0
+    fi
+
     branches=()
     while IFS= read -r branch; do
         [[ -n "$branch" ]] && branches+=("$branch")
@@ -30,17 +35,11 @@ else
     else
         echo ""
         echo -e "  ${YELLOW}Available branches:${NC}"
-        echo "    0) Skip Obsidian vault setup"
         for i in "${!branches[@]}"; do
             echo -e "    $((i + 1))) ${branches[$i]}"
         done
         echo ""
-        read -rp "  Select branch or skip [0-${#branches[@]}]: " choice
-
-        if [[ "$choice" == 0 ]]; then
-            log "Obsidian vault setup skipped"
-            exit 0
-        fi
+        read -rp "  Select branch [1-${#branches[@]}]: " choice
 
         if [[ "$choice" -ge 1 && "$choice" -le ${#branches[@]} ]] 2>/dev/null; then
             selected="${branches[$((choice - 1))]}"

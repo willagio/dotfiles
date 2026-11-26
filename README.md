@@ -28,6 +28,9 @@ git clone https://github.com/willysk73/dotfiles.git ~/dotfiles
 # Full install (first time)
 ~/dotfiles/install.sh
 
+# Skip Obsidian Vault setup without prompting
+~/dotfiles/install.sh --skip-obsidian
+
 # Keep everything up to date
 update
 ```

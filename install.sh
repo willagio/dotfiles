@@ -20,6 +20,14 @@ warn() { echo -e "  ${YELLOW}!${NC} $1"; }
 err()  { echo -e "  ${RED}✗${NC} $1"; }
 header() { echo -e "\n${BOLD}${CYAN}▸ $1${NC}"; echo -e "${DIM}  ─────────────────────────────${NC}"; }
 
+skip_obsidian=false
+case "${1:-}" in
+    --skip-obsidian) skip_obsidian=true; shift ;;
+esac
+if [[ $# -ne 0 ]]; then
+    err "Usage: $0 [--skip-obsidian]"
+    exit 2
+fi
 
 echo ""
 echo -e "${BOLD}${MAGENTA}  ╔══════════════════════════════════╗${NC}"
@@ -46,6 +54,10 @@ label() {
 for script in tools.sh ssh.sh git.sh zsh.sh neovim.sh obsidian.sh agents.sh tmux.sh ghostty.sh aerospace.sh gksdud.sh secrets.sh; do
     if [[ -f "$SCRIPTS_DIR/$script" ]]; then
         header "$(label "$script")"
+        if [[ "$script" == obsidian.sh && "$skip_obsidian" == true ]]; then
+            log "Obsidian vault setup skipped"
+            continue
+        fi
         bash "$SCRIPTS_DIR/$script"
     fi
 done
