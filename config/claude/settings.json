@@ -19,7 +19,6 @@
   "enabledPlugins": {
     "claude-hud@claude-hud": true,
     "codex@openai-codex": true,
-    "ccx@ccx-loop": true,
     "swift-lsp@claude-plugins-official": true,
     "plain-english@plain-english-marketplace": true
   },
@@ -34,12 +33,6 @@
       "source": {
         "source": "github",
         "repo": "openai/codex-plugin-cc"
-      }
-    },
-    "ccx-loop": {
-      "source": {
-        "source": "github",
-        "repo": "willysk73/ccx-loop"
       }
     },
     "plain-english-marketplace": {
